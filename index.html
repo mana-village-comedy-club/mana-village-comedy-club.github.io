@@ -1075,9 +1075,167 @@
       .video-card .poster { transition: none; }
     }
 
+
+
+    /* Cinematic channel-name intro: letters reveal individually before the homepage appears. */
+    body.mvcc-intro-open { overflow: hidden !important; }
+    .mvcc-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px 18px;
+      color: #fff;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(123, 75, 188, .28) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(111, 37, 92, .22) 0%, transparent 54%),
+        linear-gradient(135deg, #080711 0%, #171020 52%, #080811 100%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .85s ease, visibility .85s ease;
+      isolation: isolate;
+    }
+    .mvcc-intro::before,
+    .mvcc-intro::after {
+      position: absolute;
+      content: "";
+      left: 50%;
+      top: 50%;
+      width: min(78vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(226, 195, 255, .11);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 70px rgba(152, 95, 218, .10), inset 0 0 60px rgba(152, 95, 218, .06);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .mvcc-intro::after {
+      width: min(58vw, 500px);
+      border-color: rgba(255, 213, 137, .10);
+      box-shadow: 0 0 55px rgba(255, 196, 105, .08);
+    }
+    .mvcc-intro-content {
+      position: relative;
+      width: min(100%, 1050px);
+      padding: 24px 8px;
+    }
+    .mvcc-intro-kicker {
+      margin: 0 0 clamp(18px, 3vh, 30px);
+      color: #d8c5f2;
+      font: 700 clamp(9px, 1.5vw, 12px)/1.4 Inter, Arial, sans-serif;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: mvccIntroSoftIn .7s ease .08s forwards;
+    }
+    .mvcc-intro-word {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1px, .48vw, 8px);
+      min-height: 1.15em;
+      white-space: nowrap;
+      font-family: 'Oxanium', Inter, Arial, sans-serif;
+      font-size: clamp(29px, 7.4vw, 88px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: .015em;
+      perspective: 900px;
+    }
+    .mvcc-intro-word.second { margin-top: clamp(4px, 1.2vw, 13px); }
+    .mvcc-intro-char {
+      display: inline-block;
+      min-width: .34em;
+      color: #f8f9ff;
+      background: linear-gradient(180deg, #ffffff 4%, #e5e8f2 43%, #aab1c3 77%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 2px rgba(0,0,0,.56)) drop-shadow(0 0 13px rgba(223,218,255,.18));
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) rotateX(-72deg) scale(.72);
+      transform-origin: 50% 100%;
+      animation: mvccIntroLetter .58s cubic-bezier(.2,.78,.22,1) both;
+      animation-delay: calc(var(--char-index) * 78ms + var(--line-delay, 0ms));
+      will-change: transform, opacity;
+    }
+    .mvcc-intro-space { display: inline-block; width: .28em; flex: 0 0 .28em; }
+    .mvcc-intro-divider {
+      width: min(220px, 38vw);
+      height: 2px;
+      margin: clamp(19px, 3.5vh, 34px) auto 15px;
+      background: linear-gradient(90deg, transparent, #d6b1ff 28%, #ffe1a2 52%, #d6b1ff 75%, transparent);
+      box-shadow: 0 0 16px rgba(214,177,255,.5);
+      transform: scaleX(0);
+      transform-origin: center;
+      animation: mvccIntroLine .7s ease 2.35s forwards;
+    }
+    .mvcc-intro-tagline {
+      margin: 0;
+      color: #f5d9a5;
+      font: 800 clamp(9px, 1.65vw, 13px)/1.5 Inter, Arial, sans-serif;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: mvccIntroSoftIn .75s ease 2.62s forwards;
+      text-shadow: 0 0 20px rgba(255,214,158,.23);
+    }
+    .mvcc-intro-skip {
+      position: absolute;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      padding: 10px 15px;
+      color: rgba(255,255,255,.84);
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      font: 700 11px Inter, Arial, sans-serif;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .mvcc-intro-skip:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.55); }
+    .mvcc-intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes mvccIntroLetter {
+      0% { opacity: 0; transform: translate3d(0,26px,0) rotateX(-72deg) scale(.72); filter: blur(8px); }
+      68% { opacity: 1; transform: translate3d(0,-4px,0) rotateX(7deg) scale(1.045); filter: blur(0); }
+      100% { opacity: 1; transform: translate3d(0,0,0) rotateX(0) scale(1); filter: blur(0); }
+    }
+    @keyframes mvccIntroSoftIn {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes mvccIntroLine { to { transform: scaleX(1); } }
+    @media (max-width: 480px) {
+      .mvcc-intro-word { gap: 0; font-size: clamp(26px, 7.3vw, 36px); }
+      .mvcc-intro-char { min-width: .32em; }
+      .mvcc-intro-tagline { letter-spacing: .18em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mvcc-intro-kicker, .mvcc-intro-char, .mvcc-intro-divider, .mvcc-intro-tagline {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+      }
+      .mvcc-intro { transition-duration: .01ms !important; }
+    }
+
   </style>
 </head>
 <body>
+  <section class="mvcc-intro" id="mvcc-intro" aria-label="Mana Village Comedy Club opening animation">
+    <div class="mvcc-intro-content">
+      <p class="mvcc-intro-kicker">Welcome to</p>
+      <div class="mvcc-intro-word" id="mvcc-intro-line-one" aria-label="Mana Village"></div>
+      <div class="mvcc-intro-word second" id="mvcc-intro-line-two" aria-label="Comedy Club"></div>
+      <div class="mvcc-intro-divider" aria-hidden="true"></div>
+      <p class="mvcc-intro-tagline">Mana Ooru. Mana Navvulu.</p>
+    </div>
+    <button class="mvcc-intro-skip" id="mvcc-intro-skip" type="button">SKIP INTRO</button>
+  </section>
   <div class="app-root">
     <div class="mvcc-bubble-layer" aria-hidden="true">
   <span class="mvcc-red-bubble" style="--bubble-x:4%;--bubble-size:9px;--bubble-delay:-8s;--bubble-duration:19s;--bubble-drift:34px"></span>
@@ -1581,6 +1739,63 @@ async function loadSubscriberCount() {
 document.addEventListener("DOMContentLoaded", loadSubscriberCount);
 </script>
  
+
+<script>
+(function () {
+  const intro = document.getElementById('mvcc-intro');
+  if (!intro) return;
+
+  document.body.classList.add('mvcc-intro-open');
+
+  const revealLine = (elementId, phrase, lineDelay) => {
+    const line = document.getElementById(elementId);
+    if (!line) return;
+    Array.from(phrase).forEach((character, index) => {
+      const span = document.createElement('span');
+      if (character === ' ') {
+        span.className = 'mvcc-intro-space';
+        span.setAttribute('aria-hidden', 'true');
+      } else {
+        span.className = 'mvcc-intro-char';
+        span.textContent = character;
+        span.setAttribute('aria-hidden', 'true');
+        span.style.setProperty('--char-index', index);
+        span.style.setProperty('--line-delay', lineDelay + 'ms');
+      }
+      line.appendChild(span);
+    });
+  };
+
+  revealLine('mvcc-intro-line-one', 'MANA VILLAGE', 0);
+  revealLine('mvcc-intro-line-two', 'COMEDY CLUB', 1040);
+
+  let closed = false;
+  const closeIntro = () => {
+    if (closed) return;
+    closed = true;
+    intro.classList.add('is-hidden');
+    document.body.classList.remove('mvcc-intro-open');
+    window.setTimeout(() => intro.remove(), 900);
+  };
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoCloseTimer = window.setTimeout(closeIntro, reducedMotion ? 1400 : 4800);
+  const skipButton = document.getElementById('mvcc-intro-skip');
+  if (skipButton) {
+    skipButton.addEventListener('click', () => {
+      window.clearTimeout(autoCloseTimer);
+      closeIntro();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !closed) {
+      window.clearTimeout(autoCloseTimer);
+      closeIntro();
+    }
+  });
+})();
+</script>
+
 </body>
 
 </html>

@@ -87,6 +87,23 @@
     .btn-red { background: linear-gradient(135deg,#ff555b,#d70b2e); box-shadow: 0 8px 28px #f0444d30, inset 0 1px 0 #ffffff40; }
     .btn-ghost { background: #ffffff0d; border-color: #ffffff30; backdrop-filter: blur(8px); }
     .btn-ghost:hover { background: #ffffff16; }
+    /* New Year 2027 seasonal celebration */
+    .newyear-banner {
+      position:absolute; z-index:7; top:clamp(18px,3vw,38px); left:50%;
+      transform:translateX(-50%); display:flex; align-items:center; gap:12px;
+      padding:12px 23px; border:1px solid rgba(255,220,151,.65);
+      border-radius:999px; color:#fff6d9;
+      background:linear-gradient(110deg,rgba(55,24,56,.9),rgba(105,40,55,.86),rgba(55,24,56,.9));
+      box-shadow:0 0 26px #f7cf8640,inset 0 1px 0 #ffffff38;
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      font-size:clamp(11px,1.35vw,16px); font-weight:950; letter-spacing:2.2px;
+      white-space:nowrap; text-shadow:0 2px 12px #0009;
+      animation:newyearGlow 3s ease-in-out infinite;
+    }
+    .newyear-banner .year { color:#ffd47e; font-size:1.45em; letter-spacing:3px; }
+    .newyear-banner .spark { color:#ffe8a8; font-size:1.25em; animation:sparkTwinkle 1.6s ease-in-out infinite alternate; }
+    @keyframes newyearGlow { 0%,100% { box-shadow:0 0 20px #f7cf8630,inset 0 1px 0 #ffffff38; } 50% { box-shadow:0 0 38px #f7cf8670,inset 0 1px 0 #ffffff55; } }
+    @keyframes sparkTwinkle { from { opacity:.55; transform:scale(.85) rotate(-12deg); } to { opacity:1; transform:scale(1.15) rotate(12deg); } }
     .hero { isolation: isolate; position: relative; display: flex; align-items: center; min-height: 610px; height: min(77vh,790px); padding: 80px var(--gutter) 92px; background: #161015; }
     
 .hero-art {
@@ -192,6 +209,9 @@
       .poster-title { font-size:22px; }
     }
     @media (max-width:680px) {
+      .newyear-banner { top:14px; padding:9px 14px; gap:7px; letter-spacing:1.2px; }
+      .newyear-banner .year { letter-spacing:1.8px; }
+
       .topbar { padding-top:11px; padding-bottom:11px; gap:10px; flex-wrap:wrap; }
       .brand-mark { width:37px; height:37px; border-radius:11px; }
       .brand-logo { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
@@ -1379,6 +1399,11 @@
             <div class="mini-poster three"><span class="emoji">🧡</span><div><small>FAMILY TIME</small><strong>Inti<br />Comedy</strong></div></div>
           </div>
           <div class="art-caption">Navvu • Sandadi • Mana Ooru</div>
+        </div>
+        <div class="newyear-banner" aria-label="Happy New Year 2027">
+          <span class="spark" aria-hidden="true">✦</span>
+          <span>HAPPY NEW YEAR <span class="year">2027</span></span>
+          <span class="spark" aria-hidden="true">✧</span>
         </div>
         <div class="hero-content">
           <div class="eyebrow">Welcome to our entertainment home</div>
